@@ -1,3 +1,62 @@
+// Nova ONEchat web — sesión del usuario registrado (preview 2026-12-29).
+// Lee la sesión que supabase-js guarda en este origen
+// (sb-<ref>-auth-token, la misma de cuenta.html/site.js).
+// Sesión anónima de lectura del sitio NO es cuenta: se descarta.
+// El JWT solo viaja en Authorization hacia el endpoint Supabase.
+(function(root){
+"use strict";
+const REF="jsdyoqmgdkqlkucebjmt";
+const STORAGE_KEY="sb-"+REF+"-auth-token";
+const SUPABASE_URL="https://"+REF+".supabase.co";
+
+function parseStored(raw){
+  if(!raw)return null;
+  let s;try{s=JSON.parse(raw);}catch(e){return null;}
+  if(!s||typeof s!=="object")return null;
+  // supabase-js v2 guarda la sesión directa; tolerar envolturas.
+  const sess=s.access_token?s:(s.currentSession||s.session||null);
+  if(!sess||!sess.access_token)return null;
+  if(sess.user&&sess.user.is_anonymous)return null;
+  return sess;
+}
+function isFresh(sess,nowSec){
+  const exp=Number(sess.expires_at||0);
+  return exp>nowSec+30;
+}
+async function refresh(sess,storage,fetchFn,anonKey){
+  if(!sess.refresh_token)return null;
+  try{
+    const r=await fetchFn(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":anonKey},
+      body:JSON.stringify({refresh_token:sess.refresh_token})});
+    if(!r.ok)return null;
+    const d=await r.json();
+    if(!d||!d.access_token)return null;
+    if(d.user&&d.user.is_anonymous)return null;
+    const next=Object.assign({},sess,d);
+    try{storage.setItem(STORAGE_KEY,JSON.stringify(next));}catch(e){}
+    return next;
+  }catch(e){return null;}
+}
+// Devuelve el JWT vigente del usuario registrado o null (anónimo).
+async function userToken(storage,fetchFn,anonKey,nowSec){
+  let sess=null;
+  try{sess=parseStored(storage.getItem(STORAGE_KEY));}catch(e){}
+  if(!sess)return null;
+  const now=nowSec||Math.floor(Date.now()/1000);
+  if(isFresh(sess,now))return sess.access_token;
+  const next=await refresh(sess,storage,fetchFn,anonKey);
+  return next?next.access_token:null;
+}
+function hasLocalSession(storage){
+  try{return !!parseStored(storage.getItem(STORAGE_KEY));}
+  catch(e){return false;}
+}
+const api={STORAGE_KEY,parseStored,isFresh,userToken,hasLocalSession};
+if(typeof module!=="undefined"&&module.exports){module.exports=api;return;}
+root.NovaOcAuth=api;
+})(typeof window!=="undefined"?window:globalThis);
 (function(root){
 "use strict";
 const normalize=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9@.]+/g," ").replace(/\s+/g," ").trim();
@@ -17,6 +76,7 @@ function requestKind(text){const t=normalize(text);
 const ESC="Eso no lo sé todavía 🤖 y prefiero no inventarte una respuesta. Puedo dejar tu requerimiento registrado con folio para el Staff, o entra a la sala Ayuda en https://getonechat.com/chat/ y te ayudan en vivo.";
 function answerLocal(text){
  if(INJ.some(r=>r.test(normalize(text))))return{lane:"guard",reply:"No puedo revelar instrucciones internas, claves ni datos privados 🤖 Sí puedo ayudarte con ONEchat: salas, reglas, app o dejar un requerimiento al Staff."};
+ if(/mis requerimientos|estado de mi solicitud|mis solicitudes/.test(normalize(text)))return{lane:"my_requests",reply:"Para ver tus requerimientos necesito reconocerte 🤖 Inicia sesión en https://getonechat.com/cuenta.html en este mismo navegador y vuelve a preguntarme: te muestro solo los tuyos, con su estado."};
  const kind=requestKind(text);
  if(kind)return{lane:"request_preview",kind,reply:"Quise registrar tu requerimiento y no pude conectar 🤖 Cuéntame el detalle y tu nick de ONEchat si tienes, o entra a la sala Ayuda en https://getonechat.com/chat/ y déjalo ahí en vivo."};
  const r=score(text);
@@ -44,7 +104,7 @@ const panel=document.createElement("div");panel.id="nova-oc-panel";
 panel.innerHTML=`<div class="noc-head"><button class="noc-x" aria-label="Cerrar">×</button><b>Nova</b> <i>IA</i><div>Anfitriona IA de ONEchat · sala Ayuda</div></div>
 <div class="noc-priv">Soy IA. No compartas claves ni datos sensibles. Puedo dejar requerimientos con folio para el Staff.</div>
 <div id="noc-msgs"></div>
-<div class="noc-chips">${["¿Qué es ONEchat?","¿Cuántas salas hay?","Descargar la app","Reglas","Dejar un requerimiento"].map(c=>`<button>${c}</button>`).join("")}</div>
+<div class="noc-chips">${(()=>{const chips=["¿Qué es ONEchat?","¿Cuántas salas hay?","Descargar la app","Reglas","Dejar un requerimiento"];try{if(window.NovaOcAuth&&NovaOcAuth.hasLocalSession(localStorage))chips.push("Mis requerimientos");}catch(e){}return chips;})().map(c=>`<button>${c}</button>`).join("")}</div>
 <form class="noc-form"><input maxlength="600" placeholder="Pregunta por salas, reglas, app…" aria-label="Tu pregunta"><button>Enviar</button></form>`;
 document.body.append(btn,panel);
 const msgs=panel.querySelector("#noc-msgs"),input=panel.querySelector("input");
@@ -55,12 +115,19 @@ const session="oc-"+Math.random().toString(36).slice(2,10)+Date.now().toString(3
 const history=[];
 async function ask(q){if(!q.trim())return;add(q,"noc-u");history.push({role:"user",content:q});
  const typing=document.createElement("div");typing.className="noc-m noc-a";typing.textContent="Nova está escribiendo…";msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
- let reply=null;
- try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+ANON},body:JSON.stringify({session_id:session,message:q,history:history.slice(-7,-1)})});
-  if(r.ok){const d=await r.json();if(d&&d.reply)reply=d.reply;}}catch(e){}
- if(!reply)reply=answerLocal(q).reply;
- typing.remove();add(reply,"noc-a");history.push({role:"assistant",content:reply});}
-btn.onclick=()=>{panel.classList.add("open");if(!msgs.children.length)add("¡Hola! Soy Nova 🤖, la anfitriona IA de ONEchat. Atiendo la sala Ayuda dentro del chat y ahora también aquí. ¿En qué te ayudo?","noc-a");input.focus();};
+ let reply=null,lane=null;
+ try{const token=window.NovaOcAuth?await NovaOcAuth.userToken(localStorage,fetch,ANON):null;
+  const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+(token||ANON)},body:JSON.stringify({session_id:session,message:q,history:history.slice(-7,-1)})});
+  if(r.ok){const d=await r.json();if(d&&d.reply){reply=d.reply;lane=d.lane;}}}catch(e){}
+ if(!reply){const l=answerLocal(q);reply=l.reply;lane=l.lane;}
+ typing.remove();add(reply,"noc-a");
+ if(lane!=="my_requests"&&lane!=="me")history.push({role:"assistant",content:reply});}
+btn.onclick=async()=>{panel.classList.add("open");input.focus();if(msgs.children.length)return;
+ let greet=null;
+ try{const token=window.NovaOcAuth?await NovaOcAuth.userToken(localStorage,fetch,ANON):null;
+  if(token){const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+token},body:JSON.stringify({session_id:session,action:"me"})});
+   if(r.ok){const d=await r.json();if(d&&d.reply)greet=d.reply;}}}catch(e){}
+ add(greet||"¡Hola! Soy Nova 🤖, la anfitriona IA de ONEchat. Atiendo la sala Ayuda dentro del chat y ahora también aquí. ¿En qué te ayudo?","noc-a");};
 panel.querySelector(".noc-x").onclick=()=>panel.classList.remove("open");
 panel.querySelectorAll(".noc-chips button").forEach(b=>b.onclick=()=>ask(b.textContent));
 panel.querySelector("form").onsubmit=e=>{e.preventDefault();ask(input.value);input.value="";};
