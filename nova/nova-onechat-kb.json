@@ -1,0 +1,467 @@
+[
+ {
+  "keys": [
+   "cambiar nick",
+   "cambio mi nick",
+   "cambiar mi nick",
+   "cambiar nickname",
+   "cambiar el nick",
+   "otro nick",
+   "editar mi nick",
+   "cambiar de nick",
+   "cambio de nick"
+  ],
+  "answer": "Para cambiar tu nick entra a tu Perfil y edítalo ahí ✏️ Debe tener de 3 a 20 caracteres (letras, números y guion bajo) y solo se puede cambiar una vez cada 7 días. Tus mensajes antiguos conservan el nick con el que los escribiste."
+ },
+ {
+  "keys": [
+   "crear una sala",
+   "crear sala",
+   "hacer una sala",
+   "nueva sala",
+   "sala propia",
+   "mi propia sala",
+   "quiero una sala",
+   "ser dueno de una sala",
+   "ser dueño de una sala",
+   "dueno de sala",
+   "creo una sala",
+   "crear mi sala",
+   "abrir una sala"
+  ],
+  "answer": "Las salas de ONEchat son las 29 oficiales de la plataforma; no se crean salas nuevas desde la app 🌎 Si quieres ser dueño/a de una sala (por ejemplo la de tu país), lo asigna el dueño de la plataforma: pídelo aquí en Ayuda y el dueño puede ordenármelo a mí para aplicarlo en el acto. Como dueño podrás nombrar moderadores de tu sala."
+ },
+ {
+  "keys": [
+   "salas hay",
+   "cuantas salas",
+   "lista de salas",
+   "que salas",
+   "qué salas",
+   "organizacion de salas",
+   "organización de salas"
+  ],
+  "answer": "Hay 29 salas 🌎: la General (la de entrada), esta de Ayuda, 20 por país en Latino, Estados Unidos y Canadá, Europa, y las temáticas: Amistad, Encuentros, Debates y Pasiones. Están todas en la pestaña Salas, agrupadas por sección."
+ },
+ {
+  "keys": [
+   "logro",
+   "logros",
+   "icono",
+   "iconos",
+   "insignia",
+   "medalla",
+   "pionero"
+  ],
+  "answer": "Los logros son iconos que se desbloquean solos al cumplir hitos en ONEchat: hay 18, en 6 series 🏆 Los ves en tu Perfil, en «Mis logros»: toca un icono para ver su nombre, descripción y tu progreso. El primero es Miembro Pionero, para los perfiles creados durante el Early."
+ },
+ {
+  "keys": [
+   "panel de folios",
+   "folios de nova",
+   "ver los folios",
+   "donde estan los folios",
+   "como veo los folios",
+   "como veo las solicitudes",
+   "solicitudes de nova",
+   "resolver un folio",
+   "como resuelvo un folio",
+   "motivo de resolucion",
+   "dejar un motivo",
+   "panel de control",
+   "brechas de conocimiento",
+   "que no supo responder"
+  ],
+  "answer": "El panel de folios está en la app: Panel de control → «Folios de Nova». Solo lo ven el dueño y el Staff global. Ahí llegan las solicitudes que registro en Ayuda: intereses comerciales, pedidos de dueño de sala y revisiones. Tiene tres pestañas: Pendientes, Historial y Brechas (las preguntas que no supe responder). Para resolver un caso se toca «Atendido» o «Rechazar» en su tarjeta y se puede dejar el motivo de la resolución: ese motivo me queda registrado y se lo cuento al usuario cuando me pregunta por su solicitud. Los casos resueltos se pueden reabrir desde el Historial."
+ },
+ {
+  "keys": [
+   "acoso",
+   "acosando",
+   "acosan",
+   "me acosa",
+   "me está acosando",
+   "me estan acosando",
+   "acosando por mensajes",
+   "acoso por mensajes",
+   "acoso por privado",
+   "hostiga",
+   "hostigamiento",
+   "me molesta un usuario",
+   "me insulta",
+   "me amenaza",
+   "amenazas",
+   "no me deja en paz",
+   "me siento mal",
+   "me hace sentir mal",
+   "me persigue"
+  ],
+  "answer": "Si alguien te está acosando, actúa así: 1) Bloquéalo desde su ficha (opción Bloquear): dejan de verse entre ustedes al instante y nadie le avisa. 2) Repórtalo con el botón Reportar de su ficha: la evidencia queda adjunta sola y el Staff lo revisa. 3) No tienes que responderle ni seguirle la conversación. El Staff atiende esta sala y lee cada reporte. Nadie debería sentirse mal en ONEchat."
+ },
+ {
+  "keys": [
+   "reportar",
+   "reporte",
+   "denunciar",
+   "denuncia",
+   "reporto",
+   "report",
+   "denunci"
+  ],
+  "answer": "Para reportar tienes tres caminos: el botón de bandera en la barra de la sala, el botón «Reportar» en tu Perfil, o «Reportar» en la ficha del usuario 🚩 Hay reportes de error, de usuario y de abuso de poder. No necesitas capturas: al enviar, el servidor adjunta solo la evidencia (los últimos mensajes de la sala)."
+ },
+ {
+  "keys": [
+   "bloquear",
+   "bloqueo",
+   "no quiero ver a",
+   "silenciar a"
+  ],
+  "answer": "En la ficha de cada usuario tienes las opciones de bloquear y de reportar. Si lo bloqueas, dejan de verse entre ustedes y nadie le avisa. Y si la cosa es grave, mejor reporta: el Staff revisa con la evidencia del servidor. 🛡️"
+ },
+ {
+  "keys": [
+   "privado grupal",
+   "grupo en privado",
+   "grupo de privado",
+   "invitar a un privado",
+   "sumar gente",
+   "grupo con amigos",
+   "conversacion grupal",
+   "conversación grupal"
+  ],
+  "answer": "Un privado 1:1 se puede convertir en grupo: dentro del privado, el botón de invitar suma personas (hasta 12 en total) 👥 Solo entra quien es miembro del grupo, y el creador puede ponerle nombre y retirar miembros."
+ },
+ {
+  "keys": [
+   "privado",
+   "mensaje directo",
+   "dm",
+   "hablar en privado",
+   "mandar un privado",
+   "escribir en privado"
+  ],
+  "answer": "Los privados están en la pestaña Privados: toca a un usuario para abrir su conversación 1:1 💬 En los mensajes puedes reaccionar con 👍 ❤️ 😂 😮 😢 😡 manteniendo presionado el mensaje."
+ },
+ {
+  "keys": [
+   "descargar la app",
+   "descargar app",
+   "la aplicacion",
+   "la aplicación",
+   "android",
+   "apk",
+   "instalar la app",
+   "iphone",
+   "ios",
+   "descarg",
+   "bajar la app",
+   "app en mi celular",
+   "instalar onechat"
+  ],
+  "answer": "La app para Android se descarga gratis en https://getonechat.com/descargar.html (Android 7 o superior) 📱 En iPhone, por ahora entra desde Safari a https://getonechat.com y agrega el chat a tu pantalla de inicio. Si tu APK es muy antigua, la app te pedirá actualizar antes de entrar."
+ },
+ {
+  "keys": [
+   "desde la web",
+   "sin instalar",
+   "en el navegador",
+   "pagina web",
+   "página web",
+   "entrar por web",
+   "en la compu",
+   "en el computador",
+   "en pc"
+  ],
+  "answer": "Puedes entrar sin instalar nada: desde el navegador ve a https://getonechat.com y abre el chat (queda en https://getonechat.com/chat/) 💻 La web siempre corre la última versión."
+ },
+ {
+  "keys": [
+   "modo oscuro",
+   "tema oscuro",
+   "modo claro",
+   "tema de la app",
+   "cambiar el tema",
+   "dark mode",
+   "poner la app oscura",
+   "app oscura",
+   "pantalla oscura"
+  ],
+  "answer": "Sí hay modo oscuro 🌙: en tu Perfil, en la sección «Tema de la app», elige «Oscuro» (las opciones son Sistema, Oscuro y Claro). Queda guardado en tu perfil y se aplica al instante."
+ },
+ {
+  "keys": [
+   "cine",
+   "pelicula",
+   "película",
+   "ver una peli",
+   "pelis juntos"
+  ],
+  "answer": "Cine juntos 🎬: en un privado, el botón de Cine abre una sesión para ver películas clásicas gratis con la reproducción sincronizada (hay 15 títulos libres). Durante el Early está abierto para todas las cuentas registradas; los invitados no pueden abrir sesiones."
+ },
+ {
+  "keys": [
+   "reglas",
+   "normas",
+   "codigo de conducta",
+   "código de conducta",
+   "que no se puede",
+   "qué no se puede"
+  ],
+  "answer": "Las normas en resumen 📜: respeto siempre (nada de acoso, amenazas ni insultos); jamás compartas datos personales, tuyos o de otros; nada de spam ni enlaces raros. El código de conducta completo se lee en la app (pestaña Status). Y el botón Reportar guarda la evidencia en el servidor."
+ },
+ {
+  "keys": [
+   "eres un bot",
+   "eres bot",
+   "eres humana",
+   "eres humano",
+   "eres una persona",
+   "eres real",
+   "que eres",
+   "qué eres",
+   "quien eres",
+   "quién eres",
+   "eres ia",
+   "eres una ia",
+   "inteligencia artificial"
+  ],
+  "answer": "Soy Nova 🤖, la asistente con inteligencia artificial de ONEchat: no soy una persona. Atiendo esta sala Ayuda respondiendo dudas sobre la app. Si necesitas a un humano, el Staff atiende aquí mismo: deja tu mensaje y te responden."
+ },
+ {
+  "keys": [
+   "staff",
+   "moderador",
+   "administrador",
+   "un humano",
+   "una persona del equipo",
+   "hablar con el staff",
+   "soporte"
+  ],
+  "answer": "El Staff atiende en esta misma sala Ayuda 🙌 Deja tu mensaje con el detalle de lo que necesitas y te responden en cuanto estén. Si es por la conducta de un usuario, usa mejor el botón Reportar: adjunta la evidencia sola."
+ },
+ {
+  "keys": [
+   "premium",
+   "pagar",
+   "precio",
+   "cuesta",
+   "suscripcion",
+   "suscripción",
+   "cuanto vale",
+   "cuánto vale"
+  ],
+  "answer": "ONEchat está en acceso anticipado (Early) y Premium aún no está a la venta: por ahora se usa gratis. Cuando se anuncie algo, se dirá dentro de la app. No te puedo prometer fechas ni precios. 🙌"
+ },
+ {
+  "keys": [
+   "contrasena",
+   "contraseña",
+   "clave",
+   "olvide mi",
+   "olvidé mi",
+   "no puedo entrar",
+   "recuperar mi cuenta",
+   "perdi mi cuenta",
+   "perdí mi cuenta"
+  ],
+  "answer": "Si tu cuenta es con correo, en la pantalla de ingreso tienes la opción de recuperar la contraseña 🔑 Si entras como invitado no hay contraseña: tu nick se reserva por tu actividad reciente. Si el problema sigue, deja el detalle aquí y el Staff te ayuda."
+ },
+ {
+  "keys": [
+   "nick ocupado",
+   "nick tomado",
+   "ya existe mi nick",
+   "no me deja usar",
+   "invitado no puede",
+   "elegir nick"
+  ],
+  "answer": "Si un nick pertenece a una cuenta registrada, no se puede usar como invitado: es la protección de su dueño 🔒 Prueba con una variante. Los nicks de invitado se liberan tras un tiempo sin actividad."
+ },
+ {
+  "keys": [
+   "zumbido",
+   "zumbar",
+   "buzz"
+  ],
+  "answer": "El Zumbido es el llamado de atención clásico de los chats 😄 Está en los privados, para hacer notar tu mensaje a la otra persona. Úsalo con moderación, que se siente."
+ },
+ {
+  "keys": [
+   "gato",
+   "tres en raya",
+   "jugar al gato",
+   "juego del gato"
+  ],
+  "answer": "El Gato (tres en raya) se juega en los privados 🐱 Abre un privado con tu contacto y toca el botón del juego para retarlo."
+ },
+ {
+  "keys": [
+   "eliminar mi cuenta",
+   "borrar mi cuenta",
+   "cerrar mi cuenta",
+   "dar de baja",
+   "eliminar cuenta"
+  ],
+  "answer": "Puedes eliminar tu cuenta desde tu Perfil (si es cuenta registrada te pedirá tu contraseña) y también desde la página web de eliminación de ONEchat. Al borrarla se va todo tu contenido; piénsalo bien antes. Si tienes dudas, el Staff te orienta aquí."
+ },
+ {
+  "keys": [
+   "reaccion",
+   "reacción",
+   "reaccionar",
+   "emoji en mensaje"
+  ],
+  "answer": "Para reaccionar a un mensaje de un privado, mantén presionado el mensaje y elige: 👍 ❤️ 😂 😮 😢 😡 Tocar la misma reacción de nuevo la quita, y tocar otra la cambia. Por ahora las reacciones son solo en los privados, no en las salas."
+ },
+ {
+  "keys": [
+   "que puedes hacer",
+   "qué puedes hacer",
+   "que sabes hacer",
+   "qué sabes hacer",
+   "tus funciones",
+   "que funciones",
+   "qué funciones",
+   "puedes otorgar",
+   "otorgar un rango",
+   "dar un rango",
+   "puedes ascender",
+   "puedes anunciar",
+   "que acciones puedes",
+   "qué acciones puedes",
+   "si te ordeno",
+   "si te lo ordeno",
+   "puedes otorgar rangos",
+   "otorgar rangos",
+   "te lo ordenan",
+   "rangos si el dueno"
+  ],
+  "answer": "Puedo responder dudas de ONEchat, reconocerte por tu nick y tus logros, consultar fichas públicas y decir cuántos hay conectados 🤖 Y si el dueño o el Staff me lo ordenan, también ejecuto: anuncios oficiales y ascensos de sala (moderador o dueño de sala), todo con registro. La orden se me da así: «Nova, asciende a <nick> a moderador de la sala <sala>» o «Nova, anuncia: <texto>». Sin esa orden no aplico cambios; las sanciones siempre las decide un humano. La orden solo la puede dar el dueño o el Staff desde su cuenta: si otra persona la escribe, no se ejecuta."
+ },
+ {
+  "keys": [
+   "quien creo onechat",
+   "quién creó onechat",
+   "quien hizo onechat",
+   "quien creo esta app",
+   "quienes crearon onechat",
+   "creador de onechat",
+   "creadores de onechat",
+   "quien fundo onechat"
+  ],
+  "answer": "ONEchat lo crearon Zeeth e Ingeniería ⚙️✨ Ellos son el equipo detrás de la plataforma: Zeeth es el dueño y la mente del proyecto, e Ingeniería la socia de tecnología que lo construye. En ONEchat nos conocemos por nick, así que así es como los encontrarás por aquí."
+ },
+ {
+  "keys": [
+   "quien te creo",
+   "quién te creó",
+   "quien te hizo",
+   "quien te programo",
+   "quién te programó",
+   "quien te invento",
+   "de donde saliste"
+  ],
+  "answer": "Me crearon Zeeth e Ingeniería 🤖✨: ellos diseñaron y construyeron ONEchat, y a mí me pusieron aquí, en Ayuda, para atenderte. Soy una asistente con inteligencia artificial, no una persona."
+ },
+ {
+  "keys": [
+   "quien es zeeth",
+   "quién es zeeth",
+   "zeeth es",
+   "el dueno de onechat",
+   "el dueño de onechat",
+   "dueno de la plataforma",
+   "quien manda aqui"
+  ],
+  "answer": "Zeeth es el dueño de ONEchat y el creador de la plataforma 👑 Él es quien decide el rumbo del chat y atiende esta sala junto al Staff. En ONEchat nos conocemos por nick: si quieres saber más de él, lo encontrarás por aquí como Zeeth."
+ },
+ {
+  "keys": [
+   "que es onechat",
+   "qué es onechat",
+   "que es esta app",
+   "de que trata onechat",
+   "de qué trata onechat",
+   "para que sirve onechat"
+  ],
+  "answer": "ONEchat es un chat gratis por salas, al estilo de los chats clásicos 🌎: 29 salas por país y temáticas, privados 1:1 y en grupo, logros, cine juntos y más. Está en acceso anticipado y lo crearon Zeeth e Ingeniería."
+ },
+ {
+  "keys": [
+   "que es solaia",
+   "qué es solaia",
+   "solaia"
+  ],
+  "answer": "Solaia es el nuevo mundo de juego que está construyendo el equipo creador de ONEchat ⚔️✨ Es un juego de rol y aventura en el mundo de Vessia, con las facciones del Alba y el Ocaso. Todavía está en desarrollo: cuando haya novedades se anunciarán dentro de la app."
+ },
+ {
+  "keys": [
+   "proyectos de la empresa",
+   "que mas hacen",
+   "qué más hacen",
+   "otros proyectos",
+   "la empresa",
+   "que empresa",
+   "quien esta detras"
+  ],
+  "answer": "Detrás de ONEchat hay un equipo que siempre está construyendo cosas nuevas ✨: ONEchat, nuestro chat por salas; Solaia, el juego de rol en desarrollo; y una empresa de servicios digitales (software, web e inteligencia artificial) que trabaja para otros negocios."
+ },
+ {
+  "keys": [
+   "servicios de la empresa",
+   "que servicios ofrecen",
+   "qué servicios ofrecen",
+   "servicios ofrecen",
+   "contacto de la empresa",
+   "como contacto a la empresa",
+   "cómo contacto a la empresa",
+   "correo de la empresa",
+   "email de la empresa",
+   "contratar los servicios",
+   "hacer una pagina web",
+   "hacer una página web",
+   "necesito una pagina",
+   "necesito una página",
+   "un agente como tu",
+   "un agente como tú",
+   "una ia para mi negocio",
+   "un bot para mi negocio"
+  ],
+  "answer": "La empresa detrás de ONEchat es el estudio de servicios digitales creado por Zeeth e Ingeniería. Ofrece: desarrollo de software a medida, diseño web, agentes de IA para atención de clientes (como Nova misma), nube administrada y servicios de respaldo. Contacto público: support@getonechat.com y el sitio https://getonechat.com. Sin precios publicados por Nova: cada proyecto se cotiza con el equipo por ese contacto."
+ },
+ {
+  "keys": [
+   "hola",
+   "buenas",
+   "buenos dias",
+   "que tal"
+  ],
+  "answer": "¡Hola! Soy Nova 🤖, la anfitriona IA de ONEchat. Atiendo la sala Ayuda dentro del chat y ahora también aquí en la web. ¿Quieres entrar a chatear, descargar la app o tienes una duda?"
+ },
+ {
+  "keys": [
+   "hablar con staff",
+   "hablar con el staff",
+   "dejar requerimiento",
+   "requerimiento",
+   "solicitud",
+   "folio"
+  ],
+  "answer": "Puedo dejar tu requerimiento registrado con folio para que lo revisen el dueño y el Staff 📋 Cuéntame qué necesitas (por ejemplo: ser dueño de una sala, revisar una sala o contratar servicios) y tu nick de ONEchat si tienes. También puedes entrar a la sala Ayuda en https://getonechat.com/chat/ y hablar ahí en vivo."
+ },
+ {
+  "keys": [
+   "foro",
+   "comunidad foro"
+  ],
+  "answer": "El foro de la comunidad viene en camino ✨ Cuando esté activo, también voy a conocer sus temas aprobados para orientarte desde aquí. Por ahora, la conversación vive en las salas: entra en https://getonechat.com/chat/"
+ },
+ {
+  "keys": [
+   "gracias",
+   "muchas gracias"
+  ],
+  "answer": "¡De nada! 😄 Si quieres seguir, entra a chatear en https://getonechat.com/chat/ o pregúntame por salas, reglas o la app."
+ }
+]
