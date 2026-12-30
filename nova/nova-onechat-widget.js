@@ -144,9 +144,13 @@ const history=[];
 async function ask(q){if(!q.trim())return;add(q,"noc-u");history.push({role:"user",content:q});
  const typing=document.createElement("div");typing.className="noc-m noc-a";typing.textContent="Nova está escribiendo…";msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
  let reply=null,lane=null;
- try{const token=window.NovaOcAuth?await NovaOcAuth.userToken(localStorage,fetch,ANON):null;
+ // Hipotética/chip/seguimiento se resuelven local: jamás crean folio,
+ // ni siquiera contra un endpoint anterior sin estas guardas.
+ const pre=answerLocal(q,history.slice(-7,-1));
+ if(pre.lane==="request_detail"||pre.lane==="folio_followup"||(isInfoQuestion(q)&&pre.lane==="local_kb")){reply=pre.reply;lane=pre.lane;}
+ try{if(!reply){const token=window.NovaOcAuth?await NovaOcAuth.userToken(localStorage,fetch,ANON):null;
   const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+(token||ANON)},body:JSON.stringify({session_id:session,message:q,history:history.slice(-7,-1)})});
-  if(r.ok){const d=await r.json();if(d&&d.reply){reply=d.reply;lane=d.lane;}}}catch(e){}
+  if(r.ok){const d=await r.json();if(d&&d.reply){reply=d.reply;lane=d.lane;}}}}catch(e){}
  if(!reply){const l=answerLocal(q,history.slice(-7,-1));reply=l.reply;lane=l.lane;}
  typing.remove();add(reply,"noc-a");
  if(lane!=="my_requests"&&lane!=="me")history.push({role:"assistant",content:reply});}
