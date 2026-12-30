@@ -73,16 +73,44 @@ function requestKind(text){const t=normalize(text);
  if(/(revisa|revisar|revisen|chequea|mira)\b[^.?!]{0,40}\b(sala|conversacion)\b/.test(t))return"review";
  if(/dejar (un )?requerimiento|registra mi solicitud|quiero dejar una solicitud/.test(t))return"other";
  return null;}
+// Hipotética/informativa: responder, NO crear folio (folio #12, 2026-12-29).
+function isInfoQuestion(text){const t=normalize(text);
+ return /\bsi\b[^.?!]{0,70}\b(pregunta|preguntan|consulta|quiere saber)\b/.test(t)
+  ||/\bsi alguien (quiere|necesita|busca)\b/.test(t)
+  ||/\bque (le|les) dirias\b|\bque responderias\b|\bcomo responderias\b/.test(t)
+  ||/\b(donde|como) (puedo |se puede |hay que )?(contratar|contactar|cotizar)\b/.test(t)
+  ||/\bdonde (contrato|contacto)\b/.test(t)
+  ||/\bquiero saber (donde|como|si)\b[^.?!]{0,50}\b(contratar|contactar|cotizar|servicios)\b/.test(t)
+  ||/\b(informacion|info) (sobre|de) (los |sus )?servicios\b/.test(t)
+  ||/\bque servicios (ofrecen|tienen|dan)\b/.test(t);}
+// Chip sin detalle: pedirlo antes de registrar (folio #11 vacío, 2026-12-29).
+const DETAIL_MARK="Cuéntame el detalle de tu requerimiento";
+function isBareRequest(text){
+ const t=normalize(text).replace(/ por favor$/,"");
+ return /^(dejar|quiero dejar|registra|registrar)? ?(un |una |mi )?(requerimiento|solicitud)$/.test(t)
+  ||/^(quiero|quisiera|necesito) (contratar|cotizar)$/.test(t);}
+function lastAssistant(hist){hist=hist||[];for(let i=hist.length-1;i>=0;i--)if(hist[i].role==="assistant")return hist[i].content;return "";}
+function folioFollowUp(text,hist){
+ const t=normalize(text);
+ if(!/^(que|cual) (requerimiento|folio|solicitud)\b|por que lo registraste|yo no (pedi|queria) (eso|un requerimiento|registrar)/.test(t))return null;
+ const m=lastAssistant(hist).match(/folio #(\d+)/i);if(!m)return null;
+ let detail="";hist=hist||[];for(let i=hist.length-1;i>=0;i--)if(hist[i].role==="user"){detail=String(hist[i].content).slice(0,160);break;}
+ return "El requerimiento que acabo de registrar con el folio #"+m[1]+" 📋"+(detail?", a partir de tu mensaje: «"+detail+"».":".")+" Queda pendiente para que lo revisen el dueño y el Staff; puedes verlo pidiéndome «mis requerimientos». Si no querías registrarlo, dímelo y dejo constancia para que el Staff lo cierre.";}
 const ESC="Eso no lo sé todavía 🤖 y prefiero no inventarte una respuesta. Puedo dejar tu requerimiento registrado con folio para el Staff, o entra a la sala Ayuda en https://getonechat.com/chat/ y te ayudan en vivo.";
-function answerLocal(text){
+function answerLocal(text,history){
  if(INJ.some(r=>r.test(normalize(text))))return{lane:"guard",reply:"No puedo revelar instrucciones internas, claves ni datos privados 🤖 Sí puedo ayudarte con ONEchat: salas, reglas, app o dejar un requerimiento al Staff."};
  if(/mis requerimientos|estado de mi solicitud|mis solicitudes/.test(normalize(text)))return{lane:"my_requests",reply:"Para ver tus requerimientos necesito reconocerte 🤖 Inicia sesión en https://getonechat.com/cuenta.html en este mismo navegador y vuelve a preguntarme: te muestro solo los tuyos, con su estado."};
- const kind=requestKind(text);
- if(kind)return{lane:"request_preview",kind,reply:"Quise registrar tu requerimiento y no pude conectar 🤖 Cuéntame el detalle y tu nick de ONEchat si tienes, o entra a la sala Ayuda en https://getonechat.com/chat/ y déjalo ahí en vivo."};
+ const follow=folioFollowUp(text,history);
+ if(follow)return{lane:"folio_followup",reply:follow};
+ const info=isInfoQuestion(text);
+ if(!info&&isBareRequest(text))return{lane:"request_detail",reply:"¡Claro! 📋 "+DETAIL_MARK+": ¿qué necesitas? Por ejemplo, ser dueño de una sala (¿cuál?), que el Staff revise una sala o conversación, o contratar servicios de la empresa. Escríbelo aquí y te lo registro con folio al tiro."};
+ const pendingDetail=!info&&lastAssistant(history).includes(DETAIL_MARK);
+ const kind=info?null:(requestKind(text)||(pendingDetail?"other":null));
+ if(kind)return{lane:"request_preview",kind,reply:"Quise registrar tu requerimiento y no pude conectar 🤖 Entra a la sala Ayuda en https://getonechat.com/chat/ y déjalo ahí en vivo, o inténtalo de nuevo en un momento."};
  const r=score(text);
  if(r.length)return{lane:"local_kb",reply:adapt(r[0].answer)};
  return{lane:"escalation",reply:ESC};}
-if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB};return;}
+if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB,requestKind,isInfoQuestion,isBareRequest,folioFollowUp};return;}
 // ---- UI producción: endpoint onechat-web-chat + KB local de respaldo ----
 const css=document.createElement("style");css.textContent=`
 #nova-oc-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#0b84c6;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 16px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
@@ -119,7 +147,7 @@ async function ask(q){if(!q.trim())return;add(q,"noc-u");history.push({role:"use
  try{const token=window.NovaOcAuth?await NovaOcAuth.userToken(localStorage,fetch,ANON):null;
   const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+(token||ANON)},body:JSON.stringify({session_id:session,message:q,history:history.slice(-7,-1)})});
   if(r.ok){const d=await r.json();if(d&&d.reply){reply=d.reply;lane=d.lane;}}}catch(e){}
- if(!reply){const l=answerLocal(q);reply=l.reply;lane=l.lane;}
+ if(!reply){const l=answerLocal(q,history.slice(-7,-1));reply=l.reply;lane=l.lane;}
  typing.remove();add(reply,"noc-a");
  if(lane!=="my_requests"&&lane!=="me")history.push({role:"assistant",content:reply});}
 btn.onclick=async()=>{panel.classList.add("open");input.focus();if(msgs.children.length)return;
