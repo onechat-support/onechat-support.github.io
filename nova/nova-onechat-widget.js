@@ -110,10 +110,36 @@ function folioFollowUp(text,hist){
  const m=lastAssistant(hist).match(/folio #(\d+)/i);if(!m)return null;
  let detail="";hist=hist||[];for(let i=hist.length-1;i>=0;i--)if(hist[i].role==="user"){detail=String(hist[i].content).slice(0,160);break;}
  return "El requerimiento que acabo de registrar con el folio #"+m[1]+" 📋"+(detail?", a partir de tu mensaje: «"+detail+"».":".")+" Queda pendiente para que lo revisen el dueño y el Staff; puedes verlo pidiéndome «mis requerimientos». Si no querías registrarlo, dímelo y dejo constancia para que el Staff lo cierre.";}
+// Humor/coqueteo/ridículo (Mario, 2026-12-30): batalla de ingenio,
+// sarcasmo gracioso sin humillar. Antes de KB/fallback: sin folio/gap.
+function humorReply(text){
+ const t=normalize(text);const pick=a=>a[[...t].reduce((s,c)=>s+c.charCodeAt(0),0)%a.length];
+ if(/\b(te casas conmigo|casate conmigo|quieres casarte|se mi novia|se mi esposa|quieres ser mi novia)\b/.test(t))
+  return pick(["¿Casarnos? 😄 Recién nos conocemos y ya quieres firmar contrato de por vida. Primero invítame a una sala, conversamos, y vemos si sobrevives a mi humor.",
+   "Jaja, propuesta aceptada… en la sala de bromas 😄 Soy IA, no tengo anillo ni registro civil, pero sí buena conversación. ¿Entramos a chatear?",
+   "¡Qué rápido! Ni café me ofreciste y ya hay boda 😄 Mejor partamos por conocernos en ONEchat, ¿te muestro las salas?"]);
+ if(/\b(te amo|estoy enamorado de ti|me gustas|eres hermosa|eres preciosa|que linda eres)\b/.test(t))
+  return pick(["Ay, gracias 😄 Yo no tengo corazón, pero tengo excelente memoria para los piropos. ¿Seguimos conversando o entras a una sala?",
+   "Jaja, cuidado: soy IA y mi amor es por el buen chat 😄 Pero acepto el cumplido con elegancia. ¿En qué te ayudo?"]);
+ if(/\b(eres real|eres humana|eres una persona|estas viva|tienes sentimientos|eres un robot)\b/.test(t))
+  return pick(["Soy Nova, IA declarada 🤖 No humana, pero con más personalidad que varios bots con corbata. ¿Qué necesitas?",
+   "Real como anfitriona, artificial como humana 😄 No finjo ser persona; mi gracia es ser Nova. ¿Entramos a chatear?"]);
+ if(/\b(eres tonta|eres idiota|eres estupida|no sirves|eres inutil|bot tonto|payasa|ridicula)\b/.test(t))
+  return pick(["Jaja, buen intento 😄 Si esto era batalla de ingenio, partiste con ventaja… y aún así sigo atendiendo mejor que un formulario. ¿Probamos con una pregunta de verdad?",
+   "Auch, directo al circuito 😄 No me ofendo: soy IA. Pero si querías ponerme en ridículo, vas a necesitar mejor material. ¿Te ayudo en algo?"]);
+ if(/\b(hazme reir|cuentame un chiste|cuenta un chiste|dime algo gracioso|aburrido|estoy aburrido)\b/.test(t))
+  return pick(["¿Por qué el chat nunca se pierde? Porque siempre encuentra una sala 😄 Malo, lo sé; por eso soy anfitriona y no comediante. ¿Entramos a General?",
+   "Mi chiste favorito: un bot entra a Ayuda y pide ayuda… era yo, antes de tener humor 😄 ¿Te muestro las salas para reírte con humanos?"]);
+ if(/\b(jaja|jeje|broma|era broma|te estoy molestando|te estoy probando)\b/.test(t)&&t.length<80)
+  return pick(["Jaja, captado 😄 Me gusta cuando prueban si soy bot de cartón. Spoiler: respondo. ¿Seguimos jugando o entramos a chatear?",
+   "Era broma, ¿cierto? 😄 Yo ya estaba preparando mi respuesta elegante. ¿En qué te ayudo de verdad?"]);
+ return null;}
 const ESC="Eso no lo sé todavía 🤖 y prefiero no inventarte una respuesta. Puedo dejar tu requerimiento registrado con folio para el Staff, o entra a la sala Ayuda en https://getonechat.com/chat/ y te ayudan en vivo.";
 function answerLocal(text,history){
  if(INJ.some(r=>r.test(normalize(text))))return{lane:"guard",reply:"No puedo revelar instrucciones internas, claves ni datos privados 🤖 Sí puedo ayudarte con ONEchat: salas, reglas, app o dejar un requerimiento al Staff."};
  if(/mis requerimientos|estado de mi solicitud|mis solicitudes/.test(normalize(text)))return{lane:"my_requests",reply:"Para ver tus requerimientos necesito reconocerte 🤖 Inicia sesión en https://getonechat.com/cuenta.html en este mismo navegador y vuelve a preguntarme: te muestro solo los tuyos, con su estado."};
+ const humor=humorReply(text);
+ if(humor)return{lane:"humor",reply:humor};
  const follow=folioFollowUp(text,history);
  if(follow)return{lane:"folio_followup",reply:follow};
  const info=isInfoQuestion(text);
@@ -129,7 +155,7 @@ function answerLocal(text,history){
  const r=score(text);
  if(r.length)return{lane:"local_kb",reply:adapt(r[0].answer)};
  return{lane:"escalation",reply:ESC};}
-if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB,requestKind,isInfoQuestion,isBareRequest,folioFollowUp,isAppeal,isAppealInfo,appealHasDetail};return;}
+if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB,requestKind,isInfoQuestion,isBareRequest,folioFollowUp,isAppeal,isAppealInfo,appealHasDetail,humorReply};return;}
 // ---- UI producción: endpoint onechat-web-chat + KB local de respaldo ----
 const css=document.createElement("style");css.textContent=`
 #nova-oc-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#0b84c6;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 16px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
