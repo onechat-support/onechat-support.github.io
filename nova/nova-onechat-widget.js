@@ -92,7 +92,7 @@ function isBareRequest(text){
 function lastAssistant(hist){hist=hist||[];for(let i=hist.length-1;i>=0;i--)if(hist[i].role==="assistant")return hist[i].content;return "";}
 function folioFollowUp(text,hist){
  const t=normalize(text);
- if(!/^(que|cual) (requerimiento|folio|solicitud)\b|por que lo registraste|yo no (pedi|queria) (eso|un requerimiento|registrar)/.test(t))return null;
+ if(!/^[¿¡\s]*((que|cual) (requerimiento|folio|solicitud)\b|por que lo registraste|yo no (pedi|queria) (eso|un requerimiento|registrar))/.test(t))return null;
  const m=lastAssistant(hist).match(/folio #(\d+)/i);if(!m)return null;
  let detail="";hist=hist||[];for(let i=hist.length-1;i>=0;i--)if(hist[i].role==="user"){detail=String(hist[i].content).slice(0,160);break;}
  return "El requerimiento que acabo de registrar con el folio #"+m[1]+" 📋"+(detail?", a partir de tu mensaje: «"+detail+"».":".")+" Queda pendiente para que lo revisen el dueño y el Staff; puedes verlo pidiéndome «mis requerimientos». Si no querías registrarlo, dímelo y dejo constancia para que el Staff lo cierre.";}
