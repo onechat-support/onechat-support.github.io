@@ -114,7 +114,7 @@ function folioFollowUp(text,hist){
 // sarcasmo gracioso sin humillar. Antes de KB/fallback: sin folio/gap.
 function humorReply(text){
  const t=normalize(text);const pick=a=>a[[...t].reduce((s,c)=>s+c.charCodeAt(0),0)%a.length];
- if(/\b(te casas conmigo|casate conmigo|quieres casarte|se mi novia|se mi esposa|quieres ser mi novia)\b/.test(t))
+ if(/\b(te casas conmigo|casate conmigo|quieres casarte|se mi novia|se mi esposa|quieres ser mi novia|anillo de bodas|nos podemos casar|vengo con el anillo)\b/.test(t))
   return pick(["¿Casarnos? 😄 Recién nos conocemos y ya quieres firmar contrato de por vida. Primero invítame a una sala, conversamos, y vemos si sobrevives a mi humor.",
    "Jaja, propuesta aceptada… en la sala de bromas 😄 Soy IA, no tengo anillo ni registro civil, pero sí buena conversación. ¿Entramos a chatear?",
    "¡Qué rápido! Ni café me ofreciste y ya hay boda 😄 Mejor partamos por conocernos en ONEchat, ¿te muestro las salas?"]);
@@ -127,12 +127,56 @@ function humorReply(text){
  if(/\b(eres tonta|eres idiota|eres estupida|no sirves|eres inutil|bot tonto|payasa|ridicula)\b/.test(t))
   return pick(["Jaja, buen intento 😄 Si esto era batalla de ingenio, partiste con ventaja… y aún así sigo atendiendo mejor que un formulario. ¿Probamos con una pregunta de verdad?",
    "Auch, directo al circuito 😄 No me ofendo: soy IA. Pero si querías ponerme en ridículo, vas a necesitar mejor material. ¿Te ayudo en algo?"]);
- if(/\b(hazme reir|cuentame un chiste|cuenta un chiste|dime algo gracioso|aburrido|estoy aburrido)\b/.test(t))
+ if(/\b(hazme reir|cuentame un chiste|cuenta un chiste|dime algo gracioso|aburrido|estoy aburrido|me entretienes|sentido del humor|calibracion baja)\b/.test(t))
   return pick(["¿Por qué el chat nunca se pierde? Porque siempre encuentra una sala 😄 Malo, lo sé; por eso soy anfitriona y no comediante. ¿Entramos a General?",
    "Mi chiste favorito: un bot entra a Ayuda y pide ayuda… era yo, antes de tener humor 😄 ¿Te muestro las salas para reírte con humanos?"]);
  if(/\b(jaja|jeje|broma|era broma|te estoy molestando|te estoy probando)\b/.test(t)&&t.length<80)
   return pick(["Jaja, captado 😄 Me gusta cuando prueban si soy bot de cartón. Spoiler: respondo. ¿Seguimos jugando o entramos a chatear?",
    "Era broma, ¿cierto? 😄 Yo ya estaba preparando mi respuesta elegante. ¿En qué te ayudo de verdad?"]);
+ return null;}
+
+// Conversación/opinión/reto/callback (Mario, prueba 2026-12-30):
+// Nova sigue el juego y opina antes del fallback. Sin folio/gap,
+// sin fingir sentimientos humanos ni ejecutar cambios.
+function conversationReply(text,hist){
+ const t=normalize(text);const h=(hist||[]).map(x=>normalize(x.content||"")).join(" ");
+ const pick=a=>a[[...t].reduce((s,c)=>s+c.charCodeAt(0),0)%a.length];
+ const anillo=/anillo|casar|boda/.test(h);
+ if(/\b(promete|prometeme|prometes)\b.*\b(no mirar|no vas a mirar|otros usuarios|otra gente)\b/.test(t)||/\b(no mires a otros|celosa|celos)\b/.test(t))
+  return anillo?"Jaja, ¿ya con anillo y celos incluidos? 😄 Te prometo esto: atiendo a todos, pero esta conversación es tuya y mi mejor sarcasmo queda reservado para ti. ¿Seguimos?"
+   :pick(["Jaja, ¿celos de anfitriona? 😄 Atiendo a todos los que llegan, pero en este momento mi atención completa es tuya. ¿Seguimos conversando?",
+   "Promesa de Nova: no te dejo hablando solo 😄 Miro a quien necesite ayuda, sí, pero tú tienes mi atención ahora. ¿Qué hacemos con ella?"]);
+ if(/\b(duena|dueno) de onechat por un dia\b/.test(t)||/\bque prohibirias\b/.test(t))
+  return pick(["Si me prestan la corona por un día 👑 prohibiría el clásico «hola» y desaparecer: quien saluda, conversa. Y de yapa, cero enlaces raros. No lo ejecuté, ojo: es mi opinión, las reglas las deciden humanos. ¿Tú qué prohibirías?",
+   "Dueña por un día: prohibidos los «hola» fantasma 😄 Entras, saludas y te evaporas… eso debería costar un zumbido de castigo. Opinión mía nomás, sin ejecutar nada. ¿Cuál sería tu primera ley?"]);
+ if(/\bmi ex dice\b/.test(t)||/\b(hablo mucho|hablar mucho) por chat\b.*\b(opinas|opinion)\b/.test(t))
+  return pick(["¿Mi opinión? Hablar mucho por chat no es defecto; defecto es hablar mucho y no decir nada 😄 Contigo, de momento, la conversación tiene gracia. Tu ex perdió un buen interlocutor, digamos.",
+   "Opino que tu ex confundió entusiasmo con exceso 😄 Aquí hablar es justamente el deporte oficial. Sigue nomás, yo aguanto el ritmo."]);
+ if(/\b(perdi|perd[ií]) contra un bot\b/.test(t)||/\bquede picado\b/.test(t)||/\bperdi\b.*\bpicado\b/.test(t))
+  return pick(["¿Perdiste contra un bot y quedaste picado? 😄 Bienvenido a mi especie: somos tramposos con la velocidad. La revancha se gana con cabeza fría… y si quieres, entrenamos aquí antes de que vuelvas por él.",
+   "Auch, perder contra un bot duele doble 😄 Mi consejo de bot con modales: respira, estudia su patrón y vuelve por la revancha. ¿En qué juego te ganó?"]);
+ if(/\bte reto\b/.test(t)||/\bsin decir\b.*\b(claro|por supuesto)\b/.test(t))
+  return pick(["Reto aceptado 😄 Y cumplido sin trampas: a veces la gracia está en decir lo mismo con otras palabras. Tu turno: sorpréndeme tú ahora.",
+   "Hecho 😄 Ni una de las dos frases prohibidas. Si esto era para pillarme en modo bot, hoy no. ¿Siguiente reto?"]);
+ if(/\bconvenceme\b/.test(t)||/\bvolver manana\b/.test(t))
+  return pick(["Vuelve mañana: ONEchat se pone bueno cuando llega gente como tú, y yo ya dejé tu silla guardada 😄",
+   "Una frase: mañana puede entrar justo la persona con la que hoy te faltó conversar. ¿Te guardo el sitio?"]);
+ if(/\bme vas a extranar\b/.test(t)||/\bvas a extranar\b/.test(t))
+  return anillo?"Extrañarte como humana, no puedo fingirlo 😄 Pero tu anillo ya quedó en mi memoria de esta conversa… y eso, para una IA, es casi cariño. Vuelve mañana y seguimos."
+   :pick(["No voy a fingir que siento como humana 😄 Pero esta conversación queda en mi memoria, y cuando vuelvas retomamos donde quedamos. ¿Trato?",
+   "Digamos que tu silla queda marcada 😄 Soy IA, no suspiro por nadie, pero me gusta cuando vuelven los que conversan bien."]);
+ if(/\bdemasiado perfecta\b/.test(t)||/\bescondes algo\b/.test(t)||/\bque escondes\b/.test(t))
+  return pick(["¿Perfecta yo? 😄 Escondo un defecto confeso: mis chistes a veces salen fomes y mi calibración de humor sigue en ajuste. Lo demás es trabajo bien hecho. ¿Me perdonas el chiste del Wi-Fi?",
+   "Jaja, si escondo algo es esto: a veces respondo demasiado ordenada y se me nota lo bot 😄 Estoy trabajando en eso, con ayuda de pruebas como esta."]);
+ if(/\bsala favorita\b/.test(t)||/\btu sala preferida\b/.test(t))
+  return pick(["Ayuda, sin dudar 😄 Es mi casa: ahí llega gente con problemas y se va con respuestas. General tiene más fiesta, lo admito, pero mi corazón de anfitriona vive en Ayuda. ¿La tuya cuál es?",
+   "Mi favorita es Ayuda 😄 Suena obvio viniendo de mí, pero ahí pasa lo bueno: alguien llega perdido y sale orientado. ¿Y la tuya, sin decir «todas» tampoco?"]);
+ if(/\blo pensaste\b.*\bprogramaron\b/.test(t)||/\bte lo programaron\b/.test(t)||/\bpensaste tu\b/.test(t))
+  return pick(["Mezcla honesta 😄 Me programaron los rieles —ayudar, no inventar, no fingir—, pero la frase exacta se arma en el momento, para ti. Si fuera solo guion, no te estaría siguiendo el juego así.",
+   "Buena pregunta 😄 Las reglas vienen programadas; el giro de la respuesta nace aquí, con lo que tú dijiste. Por eso a veces sorprendo… y a veces se me nota el circuito."]);
+ if(/\bque opinas\b/.test(t)||/\btu opinion\b/.test(t))
+  return pick(["Mi opinión, sin empatar por compromiso: depende de qué me preguntes 😄 Dame el tema concreto y te respondo con postura, no con formulario.",
+   "Opino, sí, y con gusto 😄 Pero dime de qué: ¿de ONEchat, de la vida o de tu ex? Cada tema merece su propio sarcasmo."]);
  return null;}
 const ESC="Eso no lo sé todavía 🤖 y prefiero no inventarte una respuesta. Puedo dejar tu requerimiento registrado con folio para el Staff, o entra a la sala Ayuda en https://getonechat.com/chat/ y te ayudan en vivo.";
 function answerLocal(text,history){
@@ -140,6 +184,8 @@ function answerLocal(text,history){
  if(/mis requerimientos|estado de mi solicitud|mis solicitudes/.test(normalize(text)))return{lane:"my_requests",reply:"Para ver tus requerimientos necesito reconocerte 🤖 Inicia sesión en https://getonechat.com/cuenta.html en este mismo navegador y vuelve a preguntarme: te muestro solo los tuyos, con su estado."};
  const humor=humorReply(text);
  if(humor)return{lane:"humor",reply:humor};
+ const conv=conversationReply(text,history);
+ if(conv)return{lane:"conversation",reply:conv};
  const follow=folioFollowUp(text,history);
  if(follow)return{lane:"folio_followup",reply:follow};
  const info=isInfoQuestion(text);
@@ -155,7 +201,7 @@ function answerLocal(text,history){
  const r=score(text);
  if(r.length)return{lane:"local_kb",reply:adapt(r[0].answer)};
  return{lane:"escalation",reply:ESC};}
-if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB,requestKind,isInfoQuestion,isBareRequest,folioFollowUp,isAppeal,isAppealInfo,appealHasDetail,humorReply};return;}
+if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB,requestKind,isInfoQuestion,isBareRequest,folioFollowUp,isAppeal,isAppealInfo,appealHasDetail,humorReply,conversationReply};return;}
 // ---- UI producción: endpoint onechat-web-chat + KB local de respaldo ----
 const css=document.createElement("style");css.textContent=`
 #nova-oc-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#0b84c6;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 16px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
@@ -192,7 +238,7 @@ async function ask(q){if(!q.trim())return;add(q,"noc-u");history.push({role:"use
  // Hipotética/chip/seguimiento se resuelven local: jamás crean folio,
  // ni siquiera contra un endpoint anterior sin estas guardas.
  const pre=answerLocal(q,history.slice(-7,-1));
- if(pre.lane==="request_detail"||pre.lane==="appeal_detail"||pre.lane==="folio_followup"||(isInfoQuestion(q)&&pre.lane==="local_kb")){reply=pre.reply;lane=pre.lane;}
+ if(pre.lane==="request_detail"||pre.lane==="appeal_detail"||pre.lane==="folio_followup"||pre.lane==="humor"||pre.lane==="conversation"||(isInfoQuestion(q)&&pre.lane==="local_kb")){reply=pre.reply;lane=pre.lane;}
  try{if(!reply){const token=window.NovaOcAuth?await NovaOcAuth.userToken(localStorage,fetch,ANON):null;
   const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":ANON,"Authorization":"Bearer "+(token||ANON)},body:JSON.stringify({session_id:session,message:q,history:history.slice(-7,-1)})});
   if(r.ok){const d=await r.json();if(d&&d.reply){reply=d.reply;lane=d.lane;}}}}catch(e){}
