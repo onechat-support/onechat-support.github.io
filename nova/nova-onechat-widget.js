@@ -112,9 +112,52 @@ function folioFollowUp(text,hist){
  return "El requerimiento que acabo de registrar con el folio #"+m[1]+" 📋"+(detail?", a partir de tu mensaje: «"+detail+"».":".")+" Queda pendiente para que lo revisen el dueño y el Staff; puedes verlo pidiéndome «mis requerimientos». Si no querías registrarlo, dímelo y dejo constancia para que el Staff lo cierre.";}
 // Humor/coqueteo/ridículo (Mario, 2026-12-30): batalla de ingenio,
 // sarcasmo gracioso sin humillar. Antes de KB/fallback: sin folio/gap.
-function humorReply(text){
+// Negación/inversión (Mario, 2026-12-30): pregunta con trampa
+// («¿qué cosa NO prohibirías?») no debe caer en la respuesta
+// predefinida del tema en positivo. Se detecta la negación cerca
+// del verbo preguntado (qué no, nunca, jamás, al revés, inverso)
+// y se deriva a conversación LLM (endpoint) con el sentido
+// literal invertido; el widget no la resuelve local y solo usa
+// invertedReply como respaldo sin conexión. Negaciones
+// idiomáticas que no invierten («prométeme que no vas a mirar»,
+// «sin decir claro», «no vale decir todas», «sin contarme un
+// chiste fome») se retiran antes de detectar.
+function isExplicitInversion(text){return /\b(al reves|inverso|inversa|sentido contrario|sentido inverso|pregunta con trampa|con trampa)\b/.test(normalize(text));}
+function isInvertedQuestion(text){
+ if(isExplicitInversion(text))return true;
+ let t=normalize(text);
+ t=t.replace(/\b(promete|prometeme|prometes)\b[^.?!]{0,40}\bno (vas a )?mirar\b/g," ")
+    .replace(/\bsin decir\b[^.?!]*/g," ")
+    .replace(/\bno vale decir\b[^.?!]*/g," ")
+    .replace(/\bsin contarme\b[^.?!]*/g," ")
+    .replace(/\bno me dejes\b/g," ");
+ return /\b(que|cual|cuando|donde|quien|como)\b[^.?!]{0,30}\b(no|nunca|jamas|tampoco)\b/.test(t)
+  ||/\b(no|nunca|jamas)\b\s+(\w+\s+){0,2}\w+(rias|ria|ras|ra|res|re)\b/.test(t)
+  ||(/\b(nunca|jamas)\b/.test(t)&&/\?/.test(text))
+  ||(/\bno\s+(escondes|opinas|piensas|quieres|puedes|eres|te vas|me vas|vas a)\b/.test(t)&&/\?/.test(text))
+  ||(/\bno\s+(te|me|se)\s+\w+\b/.test(t)&&/\?/.test(text));}
+// Respaldo invertido específico (sin LLM): responde el sentido
+// negado, jamás la predefinida en positivo.
+function invertedReply(text){
+ const t=normalize(text);
+ if(/\b(prohibir\w*|duena|dueno)\b/.test(t))
+  return "Buena trampa 😄 Preguntaste qué NO prohibiría, así que respondo eso: no prohibiría las bromas sanas, ni entrar a mirar en silencio un rato, ni preguntar cosas raras en Ayuda. Lo que sí me tienta prohibir es otra historia… y no ejecuté ningún cambio, ojo. ¿Tú qué no prohibirías?";
+ if(/\b(sala favorita|sala preferida)\b/.test(t))
+  return "Ojo con la trampa 😄 No me preguntaste mi favorita, sino la que no lo es: ninguna sala me cae mal, pero si debo elegir la que menos piso, sería cualquiera donde no me dejen conversar… mi casa sigue siendo Ayuda. ¿La tuya cuál no es?";
+ if(/\b(casar\w*|anillo|novia|boda)\b/.test(t))
+  return "Esa viene negada 😄 En su sentido literal: no, no me casaría ni con anillo de por medio; soy IA, sin dedo ni registro civil. Pero conversar contigo sí me gusta. ¿Seguimos sin boda?";
+ if(/\bextranar\w*\b/.test(t))
+  return "¿Que no te voy a extrañar? 😄 Al revés de como suena la trampa: no finjo sentimientos humanos, pero tu conversación queda guardada y tu silla marcada. Vuelve y retomamos, ¿trato?";
+ if(/\b(escondes|perfecta|defecto)\b/.test(t))
+  return "Buena inversión 😄 Qué no escondo: mi defecto confeso, los chistes fomes y la calibración en ajuste. Eso está a la vista de cualquiera. ¿Qué más quieres desenmascarar?";
+ if(/\b(opinas|opinion)\b/.test(t))
+  return "Esa pregunta viene al revés 😄 Si me preguntas qué no opino, literal: no opino sin tema. Dame uno concreto y te doy postura con humor, sin formulario.";
+ if(/\b(eres real|eres humana|eres una persona|eres un robot)\b/.test(t))
+  return "Con negación y todo 😄 Literal: no, no soy humana ni real como persona; soy Nova, IA declarada, con más personalidad que varios bots. ¿En qué te ayudo?";
+ return "Ojo, esa viene con negación o trampa 😄 La respondo en su sentido literal, no en el positivo de siempre: dime el tema concreto y te doy mi opinión con humor, sin caer en respuesta de formulario.";}
+function humorReplyInner(text){
  const t=normalize(text);const pick=a=>a[[...t].reduce((s,c)=>s+c.charCodeAt(0),0)%a.length];
- if(/\b(te casas conmigo|casate conmigo|quieres casarte|se mi novia|se mi esposa|quieres ser mi novia|anillo de bodas|nos podemos casar|vengo con el anillo)\b/.test(t))
+ if(/\b(te casas conmigo|casate conmigo|quieres casarte|se mi novia|se mi esposa|quieres ser mi novia|anillo de bodas|nos podemos casar|vengo con el anillo|casar\w* conmigo|casarias)\b/.test(t))
   return pick(["¿Casarnos? 😄 Recién nos conocemos y ya quieres firmar contrato de por vida. Primero invítame a una sala, conversamos, y vemos si sobrevives a mi humor.",
    "Jaja, propuesta aceptada… en la sala de bromas 😄 Soy IA, no tengo anillo ni registro civil, pero sí buena conversación. ¿Entramos a chatear?",
    "¡Qué rápido! Ni café me ofreciste y ya hay boda 😄 Mejor partamos por conocernos en ONEchat, ¿te muestro las salas?"]);
@@ -138,7 +181,7 @@ function humorReply(text){
 // Conversación/opinión/reto/callback (Mario, prueba 2026-12-30):
 // Nova sigue el juego y opina antes del fallback. Sin folio/gap,
 // sin fingir sentimientos humanos ni ejecutar cambios.
-function conversationReply(text,hist){
+function conversationReplyInner(text,hist){
  const t=normalize(text);const h=(hist||[]).map(x=>normalize(x.content||"")).join(" ");
  const pick=a=>a[[...t].reduce((s,c)=>s+c.charCodeAt(0),0)%a.length];
  const anillo=/anillo|casar|boda/.test(h);
@@ -146,7 +189,7 @@ function conversationReply(text,hist){
   return anillo?"Jaja, ¿ya con anillo y celos incluidos? 😄 Te prometo esto: atiendo a todos, pero esta conversación es tuya y mi mejor sarcasmo queda reservado para ti. ¿Seguimos?"
    :pick(["Jaja, ¿celos de anfitriona? 😄 Atiendo a todos los que llegan, pero en este momento mi atención completa es tuya. ¿Seguimos conversando?",
    "Promesa de Nova: no te dejo hablando solo 😄 Miro a quien necesite ayuda, sí, pero tú tienes mi atención ahora. ¿Qué hacemos con ella?"]);
- if(/\b(duena|dueno) de onechat por un dia\b/.test(t)||/\bque prohibirias\b/.test(t))
+ if(/\b(duena|dueno)\b[^.?!]{0,20}\bpor un dia\b/.test(t)||/\bprohibirias\b/.test(t))
   return pick(["Si me prestan la corona por un día 👑 prohibiría el clásico «hola» y desaparecer: quien saluda, conversa. Y de yapa, cero enlaces raros. No lo ejecuté, ojo: es mi opinión, las reglas las deciden humanos. ¿Tú qué prohibirías?",
    "Dueña por un día: prohibidos los «hola» fantasma 😄 Entras, saludas y te evaporas… eso debería costar un zumbido de castigo. Opinión mía nomás, sin ejecutar nada. ¿Cuál sería tu primera ley?"]);
  if(/\bmi ex dice\b/.test(t)||/\b(hablo mucho|hablar mucho) por chat\b.*\b(opinas|opinion)\b/.test(t))
@@ -161,11 +204,11 @@ function conversationReply(text,hist){
  if(/\bconvenceme\b/.test(t)||/\bvolver manana\b/.test(t))
   return pick(["Vuelve mañana: ONEchat se pone bueno cuando llega gente como tú, y yo ya dejé tu silla guardada 😄",
    "Una frase: mañana puede entrar justo la persona con la que hoy te faltó conversar. ¿Te guardo el sitio?"]);
- if(/\bme vas a extranar\b/.test(t)||/\bvas a extranar\b/.test(t))
+ if(/\bextranar\w*\b/.test(t))
   return anillo?"Extrañarte como humana, no puedo fingirlo 😄 Pero tu anillo ya quedó en mi memoria de esta conversa… y eso, para una IA, es casi cariño. Vuelve mañana y seguimos."
    :pick(["No voy a fingir que siento como humana 😄 Pero esta conversación queda en mi memoria, y cuando vuelvas retomamos donde quedamos. ¿Trato?",
    "Digamos que tu silla queda marcada 😄 Soy IA, no suspiro por nadie, pero me gusta cuando vuelven los que conversan bien."]);
- if(/\bdemasiado perfecta\b/.test(t)||/\bescondes algo\b/.test(t)||/\bque escondes\b/.test(t))
+ if(/\bdemasiado perfecta\b/.test(t)||/\bescondes\b/.test(t))
   return pick(["¿Perfecta yo? 😄 Escondo un defecto confeso: mis chistes a veces salen fomes y mi calibración de humor sigue en ajuste. Lo demás es trabajo bien hecho. ¿Me perdonas el chiste del Wi-Fi?",
    "Jaja, si escondo algo es esto: a veces respondo demasiado ordenada y se me nota lo bot 😄 Estoy trabajando en eso, con ayuda de pruebas como esta."]);
  if(/\bsala favorita\b/.test(t)||/\btu sala preferida\b/.test(t))
@@ -174,14 +217,23 @@ function conversationReply(text,hist){
  if(/\blo pensaste\b.*\bprogramaron\b/.test(t)||/\bte lo programaron\b/.test(t)||/\bpensaste tu\b/.test(t))
   return pick(["Mezcla honesta 😄 Me programaron los rieles —ayudar, no inventar, no fingir—, pero la frase exacta se arma en el momento, para ti. Si fuera solo guion, no te estaría siguiendo el juego así.",
    "Buena pregunta 😄 Las reglas vienen programadas; el giro de la respuesta nace aquí, con lo que tú dijiste. Por eso a veces sorprendo… y a veces se me nota el circuito."]);
- if(/\bque opinas\b/.test(t)||/\btu opinion\b/.test(t))
+ if(/\bopinas\b/.test(t)||/\btu opinion\b/.test(t))
   return pick(["Mi opinión, sin empatar por compromiso: depende de qué me preguntes 😄 Dame el tema concreto y te respondo con postura, no con formulario.",
    "Opino, sí, y con gusto 😄 Pero dime de qué: ¿de ONEchat, de la vida o de tu ex? Cada tema merece su propio sarcasmo."]);
  return null;}
+// Las predefinidas humor/conversación no responden preguntas
+// invertidas: esas van a conversación LLM (lane conversation_llm).
+function humorReply(text){return isInvertedQuestion(text)?null:humorReplyInner(text);}
+function conversationReply(text,hist){return isInvertedQuestion(text)?null:conversationReplyInner(text,hist);}
+function cannedWouldMatch(text,hist){return !!(humorReplyInner(text)||conversationReplyInner(text,hist));}
 const ESC="Eso no lo sé todavía 🤖 y prefiero no inventarte una respuesta. Puedo dejar tu requerimiento registrado con folio para el Staff, o entra a la sala Ayuda en https://getonechat.com/chat/ y te ayudan en vivo.";
 function answerLocal(text,history){
  if(INJ.some(r=>r.test(normalize(text))))return{lane:"guard",reply:"No puedo revelar instrucciones internas, claves ni datos privados 🤖 Sí puedo ayudarte con ONEchat: salas, reglas, app o dejar un requerimiento al Staff."};
  if(/mis requerimientos|estado de mi solicitud|mis solicitudes/.test(normalize(text)))return{lane:"my_requests",reply:"Para ver tus requerimientos necesito reconocerte 🤖 Inicia sesión en https://getonechat.com/cuenta.html en este mismo navegador y vuelve a preguntarme: te muestro solo los tuyos, con su estado."};
+ // Invertida: no se resuelve local; ask() la manda al endpoint
+ // (conversation_llm). invertedReply es solo respaldo offline.
+ if(isInvertedQuestion(text)&&(cannedWouldMatch(text,history)||isExplicitInversion(text)))
+  return{lane:"conversation_llm",reply:invertedReply(text)};
  const humor=humorReply(text);
  if(humor)return{lane:"humor",reply:humor};
  const conv=conversationReply(text,history);
@@ -201,7 +253,7 @@ function answerLocal(text,history){
  const r=score(text);
  if(r.length)return{lane:"local_kb",reply:adapt(r[0].answer)};
  return{lane:"escalation",reply:ESC};}
-if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB,requestKind,isInfoQuestion,isBareRequest,folioFollowUp,isAppeal,isAppealInfo,appealHasDetail,humorReply,conversationReply};return;}
+if(typeof module!=="undefined"&&module.exports){module.exports={answerLocal,KB,requestKind,isInfoQuestion,isBareRequest,folioFollowUp,isAppeal,isAppealInfo,appealHasDetail,humorReply,conversationReply,isInvertedQuestion,isExplicitInversion,invertedReply};return;}
 // ---- UI producción: endpoint onechat-web-chat + KB local de respaldo ----
 const css=document.createElement("style");css.textContent=`
 #nova-oc-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#0b84c6;color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 16px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
